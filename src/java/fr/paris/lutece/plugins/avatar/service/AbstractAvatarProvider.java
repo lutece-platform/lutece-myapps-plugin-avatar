@@ -33,8 +33,10 @@
  */
 package fr.paris.lutece.plugins.avatar.service;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.paris.lutece.portal.service.template.AppTemplateService;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.util.html.HtmlTemplate;
 
 import java.security.MessageDigest;
@@ -51,6 +53,7 @@ import java.util.Map;
  */
 public abstract class AbstractAvatarProvider implements AvatarProvider
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String TEMPLATE_GRAVATAR = "/admin/plugins/avatar/avatar.html";
     private static final String MARK_AVATAR_URL = "avatar_url";
 
@@ -98,7 +101,7 @@ public abstract class AbstractAvatarProvider implements AvatarProvider
         }
         catch ( NoSuchAlgorithmException ex )
         {
-            AppLogService.error( "Avatar service : Error hashing the email : " + ex.getMessage(  ), ex );
+            LOGGER.error( "Avatar service: the MD5 algorithm is not available", ex );
         }
 
         return strHash;
